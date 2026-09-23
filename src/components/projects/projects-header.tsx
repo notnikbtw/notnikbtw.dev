@@ -32,21 +32,21 @@ export function ProjectsHeader() {
 
       <div className="text-muted-foreground/80 flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
         <Badge>
-          total:{' '}
+          total:
           <strong className="text-foreground font-medium">{totalCount}</strong>
         </Badge>
         <Badge>
-          active:{' '}
+          active:
           <strong className="text-foreground font-medium">{activeCount}</strong>
         </Badge>
         <Badge>
-          completed:{' '}
+          completed:
           <strong className="text-foreground font-medium">
             {completedCount}
           </strong>
         </Badge>
         <Badge>
-          archived:{' '}
+          archived:
           <strong className="text-foreground font-medium">
             {archivedCount}
           </strong>
