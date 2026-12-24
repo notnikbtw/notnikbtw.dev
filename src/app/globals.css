@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
-@custom-variant data-open (&:where([data-state='open']));
 
 @theme inline {
   --color-background: var(--background);
@@ -430,38 +429,52 @@
   @apply border-border/70 bg-background/60 text-muted-foreground hover:border-foreground/50 hover:bg-card hover:text-foreground focus-visible:ring-ring inline-flex items-center gap-1 border px-1.5 py-0.5 font-mono text-[11px] transition-colors focus-visible:ring-1 focus-visible:outline-none;
 }
 
-@utility animate-menu {
-  &[data-state='open'] {
-    animation: menu-in 100ms ease;
+@utility settings-menu-item {
+  @apply hover:bg-accent hover:text-accent-foreground has-focus-visible:bg-accent has-focus-visible:text-accent-foreground relative flex cursor-default items-center justify-between gap-3 p-2 select-none;
+}
+
+.settings-menu {
+  inset: auto;
+  top: 3.25rem;
+  right: 3.25rem;
+  transform-origin: top right;
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity 100ms ease,
+    transform 100ms ease,
+    overlay 100ms allow-discrete,
+    display 100ms allow-discrete;
+
+  @variant sm {
+    right: calc(max(0px, (100vw - 48rem) / 2) + 4rem);
   }
-  &[data-state='closed'] {
-    animation: menu-out 100ms ease;
+
+  @supports (anchor-name: --a) {
+    position-anchor: --appearance-settings;
+    top: calc(anchor(bottom) + 0.25rem);
+    right: anchor(right);
   }
-  &[data-side='top'] {
-    --menu-shift: 0, 0.5rem;
-  }
-  &[data-side='bottom'] {
-    --menu-shift: 0, -0.5rem;
-  }
-  &[data-side='left'] {
-    --menu-shift: 0.5rem, 0;
-  }
-  &[data-side='right'] {
-    --menu-shift: -0.5rem, 0;
+
+  &:popover-open {
+    opacity: 1;
+    transform: none;
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-0.5rem) scale(0.95);
+    }
   }
 }
 
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translate(var(--menu-shift, 0, 0)) scale(0.95);
-  }
-}
+.badge-preview {
+  margin: auto;
 
-@keyframes menu-out {
-  to {
-    opacity: 0;
-    transform: scale(0.95);
+  @supports (position-area: top) {
+    inset: auto;
+    margin: 0 0.75rem 10px;
+    position-area: top;
+    position-try-fallbacks: flip-block;
   }
 }
 

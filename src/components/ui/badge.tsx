@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Slot } from 'radix-ui';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
@@ -25,21 +24,16 @@ const badgeVariants = cva(
 );
 
 export type BadgeProps = React.ComponentProps<'span'> &
-  VariantProps<typeof badgeVariants> & {
-    asChild?: boolean;
-  };
+  VariantProps<typeof badgeVariants>;
 
 export function Badge({
   className,
   variant,
   interactive,
-  asChild = false,
   ...props
 }: BadgeProps) {
-  const Comp = asChild ? Slot.Root : 'span';
-
   return (
-    <Comp
+    <span
       className={cn(badgeVariants({ variant, interactive }), className)}
       {...props}
     />
