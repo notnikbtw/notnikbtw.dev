@@ -1,15 +1,12 @@
 'use client';
 
+import { useLayoutEffect } from 'react';
 import { Moon, Sun } from 'lucide-react';
-import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
+import { toggleTheme, watchTheme } from '@/lib/theme';
 
 export function ModeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
-
-  const toggleTheme = () => {
-    setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
-  };
+  useLayoutEffect(watchTheme, []);
 
   return (
     <Button

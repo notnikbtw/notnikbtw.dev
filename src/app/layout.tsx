@@ -1,4 +1,4 @@
-import { ThemeProvider } from '@/components/providers/theme-provider';
+import { THEME_INIT_SCRIPT } from '@/config/theme';
 import { PALETTE_INIT_SCRIPT } from '@/config/palettes';
 import { FONT_INIT_SCRIPT, DEFAULT_FONT } from '@/config/fonts';
 import './globals.css';
@@ -22,6 +22,7 @@ export default function RootLayout({
       className={`${ibmPlexMono.variable} ${departureMono.variable} h-full antialiased`}
     >
       <body className="bg-background text-foreground flex min-h-full flex-col">
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: PALETTE_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: FONT_INIT_SCRIPT }} />
         <script
@@ -34,21 +35,14 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
+        <Header />
+        <main
+          id="main-content"
+          className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 sm:px-6"
         >
-          <Header />
-          <main
-            id="main-content"
-            className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 sm:px-6"
-          >
-            {children}
-          </main>
-          <Footer />
-        </ThemeProvider>
+          {children}
+        </main>
+        <Footer />
         <Analytics />
       </body>
     </html>
