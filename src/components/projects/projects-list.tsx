@@ -2,10 +2,11 @@
 
 import * as React from 'react';
 import { ProjectCard } from '@/components/projects/project-card';
-import { Badge } from '@/components/ui/badge';
+import { badgeVariants } from '@/components/ui/badge';
 import { projects as allProjects, type Project } from '@/config/projects';
 import { PROJECTS_PER_PAGE } from '@/config/site';
 import { SectionHeader } from '@/components/section-header';
+import { cn } from '@/lib/utils';
 
 type FilterStatus = 'all' | 'active' | 'completed' | 'archived';
 
@@ -69,22 +70,21 @@ export function ProjectsList({
             const isSelected = filter === option.value;
 
             return (
-              <Badge
+              <button
                 key={option.value}
-                asChild
-                interactive
-                variant={isSelected ? 'active' : 'default'}
-                className="px-1.5 py-0.5 sm:px-2"
+                type="button"
+                onClick={() => handleFilterChange(option.value)}
+                aria-pressed={isSelected}
+                className={cn(
+                  badgeVariants({
+                    variant: isSelected ? 'active' : 'default',
+                    interactive: true,
+                  }),
+                  'px-1.5 sm:px-2'
+                )}
               >
-                <button
-                  type="button"
-                  onClick={() => handleFilterChange(option.value)}
-                  aria-pressed={isSelected}
-                  className="font-mono text-xs"
-                >
-                  {option.label}
-                </button>
-              </Badge>
+                {option.label}
+              </button>
             );
           })}
         </div>

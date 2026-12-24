@@ -467,6 +467,17 @@
   }
 }
 
+.badge-preview {
+  margin: auto;
+
+  @supports (position-area: top) {
+    inset: auto;
+    margin: 0 0.75rem 10px;
+    position-area: top;
+    position-try-fallbacks: flip-block;
+  }
+}
+
 .image-rendering-pixelated {
   image-rendering: pixelated;
   image-rendering: -moz-crisp-edges;

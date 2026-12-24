@@ -1,6 +1,7 @@
-import { Badge } from '@/components/ui/badge';
+import { badgeVariants } from '@/components/ui/badge';
 import { Link } from '@/components/ui/link';
 import { webringLinks } from '@/config/nix-webring';
+import { cn } from '@/lib/utils';
 
 export function NixWebring() {
   const links = webringLinks;
@@ -11,21 +12,20 @@ export function NixWebring() {
       className="flex flex-wrap items-center justify-center gap-2"
     >
       {links.map(link => (
-        <Badge
+        <Link
           key={link.href}
-          asChild
-          interactive
-          variant={link.highlight ? 'active' : 'default'}
-          className="px-2.5 py-1"
+          href={link.href}
+          target="_self"
+          className={cn(
+            badgeVariants({
+              variant: link.highlight ? 'active' : 'default',
+              interactive: true,
+            }),
+            'px-2.5 py-1'
+          )}
         >
-          <Link
-            href={link.href}
-            target="_self"
-            className={link.highlight ? 'text-chart-2' : 'text-foreground'}
-          >
-            {link.label}
-          </Link>
-        </Badge>
+          {link.label}
+        </Link>
       ))}
     </nav>
   );

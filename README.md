@@ -29,7 +29,7 @@ A portfolio website inspired by Unix aesthetics and terminal interfaces. The int
 
 - **Framework**: Next.js 16 (App Router, Turbopack, React 19)
 - **Styling**: Tailwind CSS v4
-- **UI Components**: shadcn/ui (Radix UI), Embla Carousel
+- **UI Components**: Native HTML popovers, Embla Carousel
 - **Theme**: Light, dark, and system modes (local storage persistence)
 - **Icons & Fonts**: Lucide React, Departure Mono, IBM Plex Mono
 - **Code Quality**: TypeScript 5, ESLint 9, Prettier, Husky, lint-staged
