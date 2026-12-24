@@ -1,9 +1,7 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
-@plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant data-open (&:where([data-state='open']));
 
 @theme inline {
   --color-background: var(--background);
@@ -428,6 +426,41 @@
 
 @utility button-compact {
   @apply border-border/70 bg-background/60 text-muted-foreground hover:border-foreground/50 hover:bg-card hover:text-foreground focus-visible:ring-ring inline-flex items-center gap-1 border px-1.5 py-0.5 font-mono text-[11px] transition-colors focus-visible:ring-1 focus-visible:outline-none;
+}
+
+@utility animate-menu {
+  &[data-state='open'] {
+    animation: menu-in 100ms ease;
+  }
+  &[data-state='closed'] {
+    animation: menu-out 100ms ease;
+  }
+  &[data-side='top'] {
+    --menu-shift: 0, 0.5rem;
+  }
+  &[data-side='bottom'] {
+    --menu-shift: 0, -0.5rem;
+  }
+  &[data-side='left'] {
+    --menu-shift: 0.5rem, 0;
+  }
+  &[data-side='right'] {
+    --menu-shift: -0.5rem, 0;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--menu-shift, 0, 0)) scale(0.95);
+  }
+}
+
+@keyframes menu-out {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
 }
 
 .image-rendering-pixelated {
