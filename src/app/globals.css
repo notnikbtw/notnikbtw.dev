@@ -48,6 +48,7 @@
 }
 
 :root {
+  color-scheme: light;
   --font-site: var(--font-departure-mono), ui-monospace, monospace;
   --font-site-mono: var(--font-departure-mono), ui-monospace, monospace;
   --background: #f2ecde;
@@ -94,6 +95,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: #12120f;
   --foreground: #dcd7ba;
   --card: #1f1f28;
